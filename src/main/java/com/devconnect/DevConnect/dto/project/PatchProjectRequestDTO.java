@@ -1,0 +1,66 @@
+package com.devconnect.DevConnect.dto.project;
+
+import com.devconnect.DevConnect.model.ProjectStatus;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
+import java.util.List;
+
+public class PatchProjectRequestDTO {
+
+    @Pattern(regexp = "(?s).*\\S.*", message = "Title must not be blank when provided")
+    @Size(max = 150, message = "Title must not exceed 150 characters")
+    private String title;
+
+    @Pattern(regexp = "(?s).*\\S.*", message = "Description must not be blank when provided")
+    @Size(max = 2000, message = "Description must not exceed 2000 characters")
+    private String description;
+
+    private ProjectStatus status;
+
+    private Long ownerId;
+
+    private List<@Valid ProjectMemberRequestDTO> members;
+
+    public PatchProjectRequestDTO() {
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public ProjectStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(ProjectStatus status) {
+        this.status = status;
+    }
+
+    public Long getOwnerId() {
+        return ownerId;
+    }
+
+    public void setOwnerId(Long ownerId) {
+        this.ownerId = ownerId;
+    }
+
+    public List<@Valid ProjectMemberRequestDTO> getMembers() {
+        return members;
+    }
+
+    public void setMembers(List<@Valid ProjectMemberRequestDTO> members) {
+        this.members = members;
+    }
+}
